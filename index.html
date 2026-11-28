@@ -1,0 +1,461 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>SportZone Online</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: sticky navy header, full-width colour bands with a 1120px inner column; each route renders into #view */
+:root{--bg:#F4F6F9;--ink:#101B2D;--mute:#5B6678;--card:#fff;--line:#DCE1E9;--blue:#2457F5;--onblue:#fff;--lime:#D6F23A;--limeink:#101B2D;--tile:#E6ECFB;--band:#101B2D;--bandtext:#fff;--bandmute:#C9D2E3;--ok:#1E8E4E;--warn:#B26A00;--bad:#C0392B;
+--display:"Barlow Condensed","Arial Narrow",sans-serif;--text:Barlow,system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1220;--ink:#EEF2F8;--mute:#9AA6BA;--card:#131C2E;--line:#25324A;--blue:#6C8CFF;--onblue:#0B1220;--tile:#1B2742;--band:#060B15;--bandmute:#9AA6BA;--ok:#4CC38A;--warn:#F0B44C;--bad:#F07A6A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B1220;--ink:#EEF2F8;--mute:#9AA6BA;--card:#131C2E;--line:#25324A;--blue:#6C8CFF;--onblue:#0B1220;--tile:#1B2742;--band:#060B15;--bandmute:#9AA6BA;--ok:#4CC38A;--warn:#F0B44C;--bad:#F07A6A;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--text)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--band)}
+h1,h2,h3{font-family:var(--display);line-height:1.02;margin:0;text-wrap:balance}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--band);color:var(--bandtext)}
+header .wrap{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap;padding-block:6px}
+.logo{font:800 28px var(--display);letter-spacing:.5px;margin-right:auto;color:var(--bandtext);text-decoration:none}
+.logo b{background:var(--lime);color:var(--limeink);padding:0 6px;margin-left:3px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--bandmute);text-decoration:none;font-weight:500;padding:6px 9px;border-radius:6px}
+nav a:hover,nav a[aria-current=page]{color:var(--bandtext);background:rgba(255,255,255,.08)}
+nav a.sale{color:var(--lime)}
+.cartbtn{background:var(--lime);color:var(--limeink);border:0;border-radius:6px;padding:8px 14px;font-weight:600}
+.status{font-size:13px;color:var(--bandmute);background:var(--band);text-align:center;padding:4px 16px}
+.band{background:var(--band);color:var(--bandtext)}
+.band .wrap{padding-block:44px 52px}
+.hero{position:relative;overflow:hidden;isolation:isolate}.herobg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(16,27,45,.94) 30%,rgba(16,27,45,.55))}
+.hero h1{font-weight:800;font-size:clamp(52px,11vw,120px);text-transform:uppercase;letter-spacing:-1px}
+.hero p.lead{max-width:48ch;color:var(--bandmute);font-size:18px;margin:14px 0 22px}
+.search{display:flex;max-width:620px;background:#fff;border-radius:8px;overflow:hidden}
+.search input{flex:1;border:0;padding:15px 16px;color:#101B2D;background:#fff;font-size:17px;min-width:0}
+.search button{border:0;background:var(--lime);color:var(--limeink);padding:0 22px;font-weight:600}
+.perks{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:22px;color:var(--bandmute);font-size:15px}
+.perks span::before{content:"✓ ";color:var(--lime)}
+section.sec{padding-block:36px;border-top:1px solid var(--line)}
+section.sec:first-child{border-top:0}
+.sec-h{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.sec-h h2{font-size:42px;font-weight:800;text-transform:uppercase}
+.eyebrow{font:600 13px var(--text);letter-spacing:1.5px;text-transform:uppercase;color:var(--mute)}
+.note{color:var(--mute);font-size:14px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:20px 0 8px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 15px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar select{margin-left:auto;border:1px solid var(--line);background:var(--card);border-radius:6px;padding:7px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;padding:12px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.pic{background:var(--tile);aspect-ratio:4/3;display:grid;place-items:center;font-size:76px;border:0;width:100%;max-width:100%;padding:0;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.card .in{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:24px;font-weight:600}
+.meta{color:var(--mute);font-size:14px}
+.price{font:800 26px var(--display);font-variant-numeric:tabular-nums}
+.price s{color:var(--mute);font:400 15px var(--text);margin-left:6px}
+.stock{font-size:13px;font-weight:600}
+.stock.low{color:var(--warn)}.stock.out{color:var(--bad)}.stock.in{color:var(--ok)}
+.row{display:flex;align-items:center;gap:8px;margin-top:auto}
+.row .add{flex:1}
+.btn{border:0;border-radius:6px;background:var(--blue);color:var(--onblue);padding:9px 14px;font-weight:600}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.lime{background:var(--lime);color:var(--limeink)}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.band .ghost{color:var(--bandtext);border-color:#4a5873}
+.danger{background:transparent;border:1px solid var(--bad);color:var(--bad)}
+.cmp{display:flex;align-items:center;gap:5px;font-size:14px;color:var(--mute);white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.two>*{min-width:0}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.feat{border-left:4px solid var(--lime);padding:4px 0 4px 14px}
+.feat h3{font-size:24px;margin-bottom:4px}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:4px}
+.cat img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;margin-bottom:6px;display:block}
+.cat b{font:600 22px var(--display)}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-width:0;text-decoration:none;color:var(--ink)}
+.cover{aspect-ratio:16/9;max-width:100%;width:100%;display:block;background:var(--tile)}
+.cover img,.cover svg{width:100%;height:100%;object-fit:cover;display:block}
+.post .in{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{font-size:26px;font-weight:600}
+.stats{display:flex;gap:14px;color:var(--mute);font-size:14px;margin-top:auto;font-variant-numeric:tabular-nums}
+.article{max-width:720px;margin:0 auto;padding-block:28px 40px}
+.article h1{font-size:clamp(38px,6vw,60px);font-weight:800;margin:10px 0}
+.article .body{font-size:18px;line-height:1.7;display:grid;gap:16px;margin-top:22px}
+.article .body ul{margin:0;padding-left:22px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.like[aria-pressed=true]{background:var(--lime);color:var(--limeink);border-color:var(--lime)}
+.follow-box{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.follow-box .n{font:800 34px var(--display);font-variant-numeric:tabular-nums}
+.field{display:flex;flex-direction:column;gap:4px;margin:10px 0;font-weight:500;font-size:15px}
+.field input,.field select,.field textarea{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:10px;min-width:0}
+.steps{list-style:none;padding:0;margin:18px 0;display:grid}
+.steps li{display:flex;gap:12px;align-items:center;padding:9px 0;color:var(--mute)}
+.steps li i{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);background:var(--card);flex:none}
+.steps li.done{color:var(--ink);font-weight:600}
+.steps li.done i{background:var(--blue);border-color:var(--blue)}
+.landing .band .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.landing h1{font-size:clamp(56px,10vw,112px);font-weight:800;text-transform:uppercase}
+.ball{aspect-ratio:1;max-width:100%;overflow:hidden;background:rgba(214,242,58,.12);border-radius:50%;border:6px solid var(--lime)}.ball img{width:100%;height:100%;object-fit:cover;display:block}
+.code{display:inline-flex;gap:10px;align-items:center;border:2px dashed var(--lime);border-radius:8px;padding:8px 14px;font:800 26px var(--display);letter-spacing:2px;color:var(--lime)}
+.clock{display:flex;gap:10px;margin:18px 0}
+.clock div{background:rgba(255,255,255,.08);border-radius:8px;padding:8px 12px;text-align:center;min-width:64px}
+.clock b{display:block;font:800 34px var(--display);font-variant-numeric:tabular-nums}
+.clock span{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--bandmute)}
+.tablebox{overflow-x:auto}.credits{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.credits li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;min-width:0;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{font-weight:600;cursor:pointer}
+footer{background:var(--band);color:var(--bandmute);font-size:14px;margin-top:20px}
+footer .wrap{padding-block:26px;display:flex;gap:12px 30px;flex-wrap:wrap;justify-content:space-between}
+dialog{border:0;border-radius:12px;padding:0;background:var(--card);color:var(--ink);width:min(580px,94vw);max-height:90vh}
+dialog::backdrop{background:rgba(8,12,22,.6)}
+dialog.drawer{margin:0 0 0 auto;height:100vh;max-height:none;border-radius:0;width:min(420px,100vw)}
+.pad{padding:20px}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.dh h2{font-size:34px;font-weight:800;text-transform:uppercase}
+.x{border:0;background:none;font-size:26px;line-height:1;color:var(--mute)}
+.line{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.line .e{font-size:30px;background:var(--tile);border-radius:8px;width:48px;height:48px;display:grid;place-items:center;flex:none;overflow:hidden}
+.line .e img{width:100%;height:100%;object-fit:cover}
+.line .t{flex:1;min-width:0}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:28px;height:28px;border-radius:6px;border:1px solid var(--line);background:var(--card)}
+.tot{display:flex;justify-content:space-between;font:800 26px var(--display);padding:12px 0;font-variant-numeric:tabular-nums}
+.sub{display:flex;justify-content:space-between;color:var(--mute);font-variant-numeric:tabular-nums}
+.cmpbar{position:fixed;left:0;right:0;bottom:0;z-index:4;background:var(--band);color:var(--bandtext);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));gap:12px;align-items:center;justify-content:center;display:flex}
+.toast{position:fixed;left:50%;bottom:calc(70px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--band);color:var(--bandtext);padding:10px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+.toast.on{opacity:1}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.kpi b{display:block;font:800 36px var(--display);font-variant-numeric:tabular-nums}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:600;background:var(--tile)}
+.pill.s3{background:var(--ok);color:var(--card)}
+.empty{border:1px dashed var(--line);border-radius:10px;padding:22px;color:var(--mute);text-align:center}
+.thumb{width:44px;height:44px;border-radius:6px;background:var(--tile);display:grid;place-items:center;font-size:24px;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){.two,.landing .band .wrap{grid-template-columns:1fr}.ball{max-width:260px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header><div class="wrap">
+  <a class="logo" href="#home">SPORT<b>ZONE</b></a>
+  <nav aria-label="Main">
+    <a href="#shop" data-r="shop">Shop</a><a href="#blog" data-r="blog">Blog</a><a href="#sale" class="sale" data-r="sale">Kick-off Sale</a><a href="#track" data-r="track">Track order</a><a href="#contact" data-r="contact">Contact</a><a href="#admin" data-r="admin" id="adminLink" hidden>Admin</a>
+  </nav>
+  <button class="cartbtn" id="cartBtn">Cart (<span id="cc">0</span>)</button>
+</div></header>
+<div class="status" id="status" hidden></div>
+<main id="view"></main>
+<footer><div class="wrap">
+  <div><b style="color:var(--bandtext)">SportZone Online</b><br>Quality sports products, easy shopping, reliable delivery.</div>
+  <div>Demo storefront for a university project. No real payments are taken.<br><a href="#credits" style="color:var(--lime)">Nguồn ảnh · Image credits</a></div>
+</div></footer>
+<div class="cmpbar" id="cmpbar" hidden><span id="cmpn"></span><button class="btn lime" id="cmpgo">Compare prices</button><button class="btn ghost" id="cmpclr" style="color:var(--bandtext)">Clear</button></div>
+<dialog id="m"></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+if(!window.claude){(function(){
+ const KEY="sportzone-local-db",read=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}},subs=[];
+ const write=s=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}subs.forEach(f=>f())};
+ const snap=path=>{const all=read()[path]||{};return{docs:Object.keys(all).map(id=>({id,exists:true,data:()=>all[id]}))}};
+ let uid;try{uid=localStorage.getItem("sportzone-uid")||("v"+Math.random().toString(36).slice(2));localStorage.setItem("sportzone-uid",uid)}catch(e){uid="guest"}
+ const db={collection:path=>({onSnapshot(ok){const f=()=>ok(snap(path));subs.push(f);setTimeout(f);return()=>{}}}),
+  doc:full=>{const[path,id]=full.split("/");return{
+   set:async d=>{const s=read();(s[path]=s[path]||{})[id]=d;write(s)},
+   delete:async()=>{const s=read();if(s[path])delete s[path][id];write(s)}}}};
+ const user={id:async()=>uid,canEdit:async()=>false,profiles:async ids=>ids.map(id=>({id,name:id===uid?"Bạn":"Khách"}))};
+ window.claude={use:async name=>name==="db"?db:name==="user"?user:null};
+})()}
+</script>
+<script>
+/* ---------- catalogue and launch posts (posts added in Admin are stored in the shared store) ---------- */
+const PRODUCTS=[
+{id:"p1",n:"Pro Match Football",c:"Football",e:"⚽",p:24.9,o:32,s:"Size 5",stock:40,f:true,d:"Thermal-bonded panels for true flight and a soft touch on grass or turf.",r:"Size 5, PU leather, thermal-bonded panels"},
+{id:"p2",n:"Street Basketball",c:"Basketball",e:"🏀",p:27.5,o:0,s:"Size 7",stock:25,f:false,d:"Deep-channel rubber cover that grips on outdoor concrete and indoor courts.",r:"Size 7, rubber cover, indoor/outdoor"},
+{id:"p3",n:"Club Jersey",c:"Apparel",e:"👕",p:18,o:24,s:"S-XXL",stock:60,f:true,d:"Breathable quick-dry fabric. Kids and adult sizes available.",r:"Polyester, quick-dry, S to XXL"},
+{id:"p4",n:"Court Runner Shoes",c:"Shoes",e:"👟",p:59,o:75,s:"EU 36-46",stock:8,f:true,d:"Cushioned midsole and a grippy sole for running, training and daily wear.",r:"Mesh upper, EVA midsole, EU 36 to 46"},
+{id:"p5",n:"Hex Dumbbell Pair 10kg",c:"Gym",e:"🏋️",p:34,o:0,s:"2 x 5kg",stock:15,f:false,d:"Rubber-coated hex heads that will not roll. Sold as a pair.",r:"Cast iron, rubber coating, 2 x 5kg"},
+{id:"p6",n:"Speed Skipping Rope",c:"Gym",e:"🪢",p:7.5,o:10,s:"Adjustable",stock:50,f:false,d:"Ball-bearing handles for smooth, fast spins. Adjusts to your height.",r:"Steel cable, bearing handles, adjustable"},
+{id:"p7",n:"Yoga Mat 6mm",c:"Gym",e:"🧘",p:16.9,o:0,s:"183 x 61 cm",stock:30,f:false,d:"Non-slip surface with enough cushion for floor work and stretching.",r:"TPE, 6mm, 183 x 61 cm"},
+{id:"p8",n:"Badminton Racket Set",c:"Racket",e:"🏸",p:22,o:29,s:"2 rackets",stock:12,f:true,d:"Lightweight frames with shuttlecocks and a carry bag. Good for beginners and families.",r:"Aluminium frame, 2 rackets, 3 shuttles"},
+{id:"p9",n:"Insulated Sports Bottle",c:"Accessories",e:"🧴",p:11.5,o:0,s:"750 ml",stock:70,f:false,d:"Keeps drinks cold for hours. Leak-proof flip lid.",r:"Stainless steel, 750 ml, leak-proof"},
+{id:"p10",n:"Fitness Tracker Band",c:"Accessories",e:"⌚",p:29,o:39,s:"One size",stock:5,f:false,d:"Steps, heart rate and sleep tracking with a week of battery life.",r:"Heart-rate sensor, 7-day battery"}
+];
+const BASE_POSTS=[
+{id:"b1",t:"Which football size is right? A quick guide for kids and adults",c:"Football",e:"⚽",hue:"#2457F5",date:"2026-11-10",pid:"p1",x:"Ball size depends on age, not skill. Here is how to pick size 3, 4 or 5 and keep it at the right pressure.",
+body:"Football sizes are set by age, not by skill. A ball that is too big makes passing and shooting harder for young players and slows down how they learn good technique.\n\nSize 3 (about 58 to 61 cm around) suits players under 8. Size 4 (63.5 to 66 cm) is the standard for ages 8 to 12. Size 5 (68 to 70 cm) is the full-size match ball used from age 13 and in all adult games.\n\nCheck the pressure before every session. Most size 5 match balls play best between 0.6 and 1.1 bar, and the exact range is printed next to the valve. A ball that is too soft bounces poorly; one that is too hard is uncomfortable to head and wears out faster.\n\nFor artificial turf and hard pitches, choose a ball with a tougher outer cover. Our Pro Match Football is a size 5 ball with thermal-bonded panels, which keep their shape and absorb less water than stitched panels."},
+{id:"b2",t:"Running shoes: how to check the fit and when to replace them",c:"Shoes",e:"👟",hue:"#1E8E4E",date:"2026-11-13",pid:"p4",x:"A thumb's width at the toe, a snug heel and a midsole that still springs back. Signs it is time for a new pair.",
+body:"A good running shoe should feel comfortable from the first step. Leave about a thumb's width between your longest toe and the end of the shoe, because feet swell during longer runs. The heel should sit snugly without slipping, and the widest part of your foot should not press against the sides.\n\nTry shoes on later in the day, when your feet are slightly larger, and wear the socks you run in. Walk and jog a few steps on a hard floor before you decide.\n\nMost running shoes lose much of their cushioning after roughly 500 to 800 km. Signs that it is time to replace a pair include a creased or flattened midsole, worn-through tread under the forefoot, and new aches in your shins or knees after runs that used to feel easy.\n\nOur Court Runner Shoes come in EU sizes 36 to 46, with a cushioned EVA midsole for running, training and everyday wear."},
+{id:"b3",t:"A 20-minute home workout with dumbbells, a rope and a mat",c:"Gym",e:"🏋️",hue:"#B23A48",date:"2026-11-16",pid:"p5",x:"Three rounds, five moves, three pieces of kit. A full-body session you can do in a living room.",
+body:"You do not need a full gym to train well. With a pair of dumbbells, a skipping rope and a mat you can work every major muscle group in 20 minutes.\n\nWarm up with 3 minutes of easy skipping. Then complete three rounds of the circuit below, resting 60 seconds between rounds:\n\n- 12 goblet squats holding one dumbbell\n- 10 push-ups (on your knees if needed)\n- 10 bent-over rows per arm\n- 45 seconds of skipping\n- 30-second plank on the mat\n\nFinish with 3 minutes of stretching for your hips, chest and shoulders.\n\nChoose a weight you can lift with good form for every repetition, with the last two reps feeling hard. If you are new to exercise or returning after an injury, check with a doctor or qualified trainer first.\n\nEverything used here is in our Gym range: the Hex Dumbbell Pair, the Speed Skipping Rope and the 6 mm Yoga Mat."},
+{id:"b4",t:"Badminton for beginners: grip, footwork and first drills",c:"Racket",e:"🏸",hue:"#7A4CC2",date:"2026-11-19",pid:"p8",x:"Relax the grip, reset to the centre and count your rallies. Three basics that matter most in the first month.",
+body:"Badminton is easy to start and hard to master, which is why it is popular with families and offices alike. Three basics make the biggest difference in the first month.\n\nGrip: hold the racket as if you were shaking hands with it, with your fingers relaxed. A tight fist slows your wrist and tires your forearm.\n\nFootwork: return to the centre of the court after every shot. Small, quick steps help you reach the shuttle early instead of stretching at the last moment.\n\nFirst drills: rally gently with a partner and count how many shots you can keep in the air. Next, practise high serves to the back of the court, then alternate short and long shots so you both learn to move forward and back.\n\nOur Badminton Racket Set includes two lightweight aluminium rackets, three shuttles and a carry bag, so two people can start playing straight away."},
+{id:"b5",t:"Hydration for training: what to drink before, during and after",c:"Accessories",e:"🧴",hue:"#0E7C86",date:"2026-11-22",pid:"p9",x:"Water is enough for most sessions under an hour. When a sports drink helps, and a simple way to check you are hydrated.",
+body:"Even mild dehydration can make training feel harder, so plan your drinks the way you plan your session.\n\nBefore: drink a glass or two of water in the two to four hours before you train, so you start well hydrated.\n\nDuring: for most sessions under an hour, water is enough. Take small, regular sips rather than drinking a lot at once. For longer or very hot sessions, a sports drink can replace the salt and energy you lose in sweat.\n\nAfter: keep drinking over the next few hours. A simple check is the colour of your urine: pale yellow usually means you are well hydrated.\n\nOur Insulated Sports Bottle holds 750 ml, keeps drinks cold for hours and has a leak-proof lid, so it fits in a gym bag without spills."}
+];
+const IMG={"hero": "hero.webp", "sale": "sale.webp", "p1": "p1.webp", "p2": "p2.webp", "p3": "p3.webp", "p4": "p4.webp", "p5": "p5.webp", "p6": "p6.webp", "p7": "p7.webp", "p8": "p8.webp", "p9": "p9.webp", "p10": "p10.webp", "b1": "b1.webp", "b2": "b2.webp", "b3": "b3.webp", "b4": "b4.webp", "b5": "b5.webp"},ALT={"hero": "Trận bóng đá trên sân cỏ dưới ánh đèn sân vận động lúc chiều tối", "sale": "Cầu thủ rượt bóng trên sân cỏ nhân tạo trong trận đấu buổi tối", "p1": "Quả bóng đá đen trắng đặt trên nền gạch ngoài trời", "p2": "Quả bóng rổ bay vào rổ gắn bảng ngoài trời", "p3": "Áo thi đấu bóng đá màu đỏ treo trên ma-nơ-canh", "p4": "Đôi giày chạy bộ màu hồng cam trên nền tường graffiti nhiều màu", "p5": "Cặp tạ tay bằng gang và các đĩa tạ trên nền xám", "p6": "Tạ tay màu xanh, bóng tập và dây tập thể dục trên nền vàng", "p7": "Tấm thảm yoga màu hồng cuộn tròn", "p8": "Vợt cầu lông và quả cầu trên sân đỏ", "p9": "Bình giữ nhiệt màu đen nắp inox trên nền đỏ", "p10": "Vòng đeo tay theo dõi sức khỏe hiển thị số bước chân", "b1": "Cầu thủ áo xanh đang rê bóng trên sân cỏ", "b2": "Người chạy bộ trong công viên có nhiều cây", "b3": "Những cặp tạ tay nhiều màu xếp trên giá", "b4": "Hai vận động viên cầu lông thi đấu trong nhà thi đấu", "b5": "Bình nước inox màu bạc đặt trên nền xi măng"};
+const CREDITS=[{"k": "hero", "use": "Trang chủ: banner", "file": "A football match at Priestfield Stadium - geograph.org.uk - 7399259.jpg", "author": "Marathon", "lic": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:A_football_match_at_Priestfield_Stadium_-_geograph.org.uk_-_7399259.jpg", "orig": "3200x2400"}, {"k": "sale", "use": "Kick-off Sale: ảnh tròn", "file": "DFC 5331 A late-night match at Klet Kaeo a player in red sprints toward goal as defenders close in under the floodlights.jpg", "author": "PattayaPatrol", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:DFC_5331_A_late-night_match_at_Klet_Kaeo_a_player_in_red_sprints_toward_goal_as_defenders_close_in_under_the_floodlights.jpg", "orig": "5568x3712"}, {"k": "p1", "use": "Pro Match Football", "file": "Giant Soccer Ball.jpg", "author": "A. Scott Fulkerson", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Giant_Soccer_Ball.jpg", "orig": "5184x3456"}, {"k": "p2", "use": "Street Basketball", "file": "Basketball hitting a basketball goal.jpg", "author": "noahsilliman", "lic": "CC0", "url": "https://commons.wikimedia.org/wiki/File:Basketball_hitting_a_basketball_goal.jpg", "orig": "5184x3456"}, {"k": "p3", "use": "Club Jersey", "file": "Football jerseys, Berlin (LRM 20240812 142514).jpg", "author": "Matti Blume", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Football_jerseys,_Berlin_(LRM_20240812_142514).jpg", "orig": "3056x4080"}, {"k": "p4", "use": "Court Runner Shoes", "file": "Womens pink running shoes (Unsplash).jpg", "author": "Hunter Johnson hjohnson02", "lic": "CC0", "url": "https://commons.wikimedia.org/wiki/File:Womens_pink_running_shoes_(Unsplash).jpg", "orig": "4928x3264"}, {"k": "p5", "use": "Hex Dumbbell Pair 10kg", "file": "Kurzhanteln 2 x 15 kg 1v2.jpg", "author": "Singlespeedfahrer", "lic": "CC0", "url": "https://commons.wikimedia.org/wiki/File:Kurzhanteln_2_x_15_kg_1v2.jpg", "orig": "5605x3548"}, {"k": "p6", "use": "Speed Skipping Rope", "file": "Exercise equipment (rubber ball, light-weight dumbbells, jump rope).jpg", "author": "CDC/ Debora Cartagena", "lic": "Public domain", "url": "https://commons.wikimedia.org/wiki/File:Exercise_equipment_(rubber_ball,_light-weight_dumbbells,_jump_rope).jpg", "orig": "5184x3456"}, {"k": "p7", "use": "Yoga Mat 6mm", "file": "Yoga mat.jpg", "author": "Gausanchennai", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Yoga_mat.jpg", "orig": "4896x3672"}, {"k": "p8", "use": "Badminton Racket Set", "file": "Rachetă de badminton şi fluturaş.jpg", "author": "Vladimir Maftei, http://www.enciclopedie.info/", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Rachet%C4%83_de_badminton_%C5%9Fi_flutura%C5%9F.jpg", "orig": "3648x2432"}, {"k": "p9", "use": "Insulated Sports Bottle", "file": "Stainless Steel Water Bottle.jpg", "author": "Gannu03", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Stainless_Steel_Water_Bottle.jpg", "orig": "3776x5664"}, {"k": "p10", "use": "Fitness Tracker Band", "file": "AmazfitBand7.jpg", "author": "Silbof", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:AmazfitBand7.jpg", "orig": "3024x4032"}, {"k": "b1", "use": "Blog: chọn size bóng", "file": "Hanley Town v Lichfield City, 2 August 2025 - 29.jpg", "author": "Dominic Nelson", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Hanley_Town_v_Lichfield_City,_2_August_2025_-_29.jpg", "orig": "5110x3407"}, {"k": "b2", "use": "Blog: giày chạy bộ", "file": "Running in a park in Brussels - 2023 - P060598-389381.jpg", "author": "European Commission (Christophe Licoppe)", "lic": "CC BY 4.0", "url": "https://commons.wikimedia.org/wiki/File:Running_in_a_park_in_Brussels_-_2023_-_P060598-389381.jpg", "orig": "4000x2667"}, {"k": "b3", "use": "Blog: tập tại nhà", "file": "Colorful pile of dumbbells at the gym.jpg", "author": "Ser Amantio di Nicolao", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Colorful_pile_of_dumbbells_at_the_gym.jpg", "orig": "8160x6120"}, {"k": "b4", "use": "Blog: cầu lông", "file": "2018-10-12 Badminton Mixed International Team Bronze medal match 6 at 2018 Summer Youth Olympics by Sandro Halank–021.jpg", "author": "Sandro Halank, Wikimedia Commons", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:2018-10-12_Badminton_Mixed_International_Team_Bronze_medal_match_6_at_2018_Summer_Youth_Olympics_by_Sandro_Halank%E2%80%93021.jpg", "orig": "4886x3250"}, {"k": "b5", "use": "Blog: uống nước", "file": "Metal water bottle.jpg", "author": "Srini297", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Metal_water_bottle.jpg", "orig": "2140x4640"}];
+const COUPONS={KICKOFF15:.15},SALE_END=new Date("2026-12-31T23:59:59+07:00"),STEPS=["Order confirmed","Packed","Shipped","Delivered"];
+
+/* ---------- state ---------- */
+const $=s=>document.querySelector(s),view=$("#view"),m=$("#m");
+const money=n=>"$"+(+n).toFixed(2);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let db=null,user=null,uid=null,canEdit=false,loaded=false;
+let livePosts={},likes={},followers={},viewsBy={};
+let orders={"SZ-1001":{status:2,items:"Pro Match Football, Club Jersey",total:42.9}};
+let cart={},cmp=new Set(),coupon="",cat="All",qs="",sort="",adminTab="overview";
+const prod=id=>PRODUCTS.find(p=>p.id==id);
+function posts(){const out=BASE_POSTS.map(b=>livePosts[b.id]?{...b,...livePosts[b.id]}:b);
+ for(const [id,d] of Object.entries(livePosts))if(!BASE_POSTS.some(b=>b.id==id))out.push({...d,id});
+ return out.filter(x=>!x.deleted).sort((a,b)=>(b.date||"").localeCompare(a.date||""))}
+const likeCount=pid=>Object.values(likes).filter(l=>(l.posts||[]).includes(pid)).length;
+const viewCount=pid=>Object.values(viewsBy).filter(v=>(v.posts||[]).includes(pid)).length;
+const iLike=pid=>!!uid&&((likes[uid]||{}).posts||[]).includes(pid);
+const iFollow=()=>!!uid&&!!followers[uid];
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2000)}
+function setStatus(t){const s=$("#status");s.hidden=!t;s.textContent=t||""}
+function fmtDate(d){const x=new Date(d+"T12:00:00");return isNaN(x)?esc(d):x.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}
+
+/* ---------- pictures: each post gets a drawn cover in its own colour ---------- */
+function coverSVG(p){const h=/^#[0-9a-fA-F]{6}$/.test(p.hue||"")?p.hue:"#2457F5";
+ let st="";for(let i=-4;i<14;i++)st+=`<rect x="${i*70}" y="-50" width="22" height="500" fill="#fff" opacity=".07" transform="rotate(25 ${i*70} 0)"/>`;
+ return `<svg viewBox="0 0 640 360" role="img" aria-label="${esc(p.c)} cover"><rect width="640" height="360" fill="${h}"/>${st}<circle cx="470" cy="190" r="128" fill="#D6F23A"/><text x="470" y="236" font-size="132" text-anchor="middle">${esc(p.e||"🏅")}</text><text x="40" y="78" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="46" fill="#fff" letter-spacing="2">${esc((p.c||"").toUpperCase())}</text><rect x="40" y="96" width="70" height="8" fill="#D6F23A"/><text x="40" y="320" font-family="Barlow,sans-serif" font-size="22" fill="#fff" opacity=".85">SportZone Journal</text></svg>`}
+const pimg=(p,w,h,lazy=true)=>IMG[p.id]?`<img src="${IMG[p.id]}" alt="${esc(ALT[p.id])}" width="${w}" height="${h}"${lazy?' loading="lazy"':""}>`:`<span aria-hidden="true">${p.e}</span>`;
+const cover=p=>IMG[p.id]?`<img src="${IMG[p.id]}" alt="${esc(ALT[p.id])}" width="1280" height="720" loading="lazy">`:coverSVG(p);
+function stockTag(p){return p.stock<=10?`<span class="stock low">Only ${p.stock} left</span>`:`<span class="stock in">In stock</span>`}
+
+/* ---------- pages ---------- */
+function productCard(p){return `<article class="card"><button class="pic" data-v="${p.id}" aria-label="View ${esc(p.n)}">${pimg(p,1200,900)}</button>
+ <div class="in"><h3>${esc(p.n)}</h3><div class="meta">${esc(p.c)} · ${esc(p.s)}</div><div class="price">${money(p.p)}${p.o?`<s>${money(p.o)}</s>`:""}</div>${stockTag(p)}
+ <div class="row"><button class="btn add" data-a="${p.id}">Add to cart</button><label class="cmp"><input type="checkbox" data-k="${p.id}" ${cmp.has(p.id)?"checked":""}>Compare</label></div></div></article>`}
+function postCard(p){return `<a class="post" href="#post-${esc(p.id)}"><div class="cover">${cover(p)}</div><div class="in">
+ <div class="eyebrow">${esc(p.c)} · ${fmtDate(p.date)}</div><h3>${esc(p.t)}</h3><p class="note">${esc(p.x)}</p>
+ <div class="stats"><span>♥ ${likeCount(p.id)} likes</span><span>👁 ${viewCount(p.id)} views</span></div></div></a>`}
+function followBox(){return `<div class="follow-box"><div><div class="n">${Object.keys(followers).length}</div><div class="note">followers</div></div>
+ <p style="flex:1;min-width:200px">Follow SportZone to get new guides and offers first.</p>
+ <button class="btn ${iFollow()?"ghost":"lime"}" data-follow>${iFollow()?"Following ✓":"Follow SportZone"}</button></div>`}
+const H2=(t,extra="")=>`<h2 style="font-size:42px;font-weight:800;text-transform:uppercase"${extra}>${t}</h2>`;
+
+function vHome(){const cats=[...new Set(PRODUCTS.map(p=>p.c))];
+ return `<section class="band hero"><img class="herobg" src="${IMG.hero}" alt="${esc(ALT.hero)}" width="1920" height="840" fetchpriority="high"><div class="wrap"><h1>Gear up.<br>Game on.</h1>
+ <p class="lead">Footballs, basketballs, jerseys, shoes and gym gear for every age and level, all in one place at fair prices.</p>
+ <form class="search" id="sf" role="search"><input id="q" type="search" placeholder="Search footballs, shoes, dumbbells..." aria-label="Search products"><button>Search</button></form>
+ <div class="perks"><span>Home delivery</span><span>Secure online payment</span><span>Track every order</span><span>15% off with KICKOFF15</span></div></div></section>
+ <div class="wrap">
+ <section class="sec"><div class="sec-h"><h2>Shop by sport</h2></div><div class="cats">${cats.map(c=>`<button class="cat" data-cat="${c}">${pimg(PRODUCTS.find(p=>p.c==c),1200,900)}<b>${c}</b><span class="note" style="font-size:14px">${PRODUCTS.filter(x=>x.c==c).length} products</span></button>`).join("")}</div></section>
+ <section class="sec"><div class="sec-h"><h2>Featured gear</h2><a href="#shop">See all products →</a></div><div class="grid">${PRODUCTS.filter(p=>p.f).map(productCard).join("")}</div></section>
+ <section class="sec"><div class="sec-h"><h2>Why SportZone</h2></div><div class="feats">
+  <div class="feat"><h3>Compare before you buy</h3><p class="note">Tick up to three products and see price, size and specs side by side, with the lowest price marked.</p></div>
+  <div class="feat"><h3>Track every order</h3><p class="note">Each order gets a code. Follow it from confirmed to delivered on the Track order page.</p></div>
+  <div class="feat"><h3>Guides from coaches</h3><p class="note">Our blog explains sizes, fit and training, and links each guide to the gear it mentions.</p></div>
+  <div class="feat"><h3>Kick-off coupon</h3><p class="note">KICKOFF15 takes 15% off the whole order until 31 December 2026.</p></div></div></section>
+ <section class="sec"><div class="sec-h"><h2>From the blog</h2><a href="#blog">All posts →</a></div><div class="posts">${posts().slice(0,3).map(postCard).join("")}</div></section>
+ <section class="sec">${followBox()}</section></div>`}
+
+function vShop(){const cats=["All",...new Set(PRODUCTS.map(p=>p.c))];
+ let l=PRODUCTS.filter(p=>(cat=="All"||p.c==cat)&&(p.n+" "+p.c+" "+p.d).toLowerCase().includes(qs.toLowerCase()));
+ if(sort)l=[...l].sort((a,b)=>sort=="lo"?a.p-b.p:b.p-a.p);
+ return `<div class="wrap"><section class="sec"><div class="sec-h"><div><div class="eyebrow">Products</div><h2>All gear</h2></div>
+ <form class="search" id="sf2" role="search" style="border:1px solid var(--line);flex:1;max-width:420px"><input id="q2" type="search" value="${esc(qs)}" placeholder="Search products" aria-label="Search products"><button>Search</button></form></div>
+ <div class="bar">${cats.map(c=>`<button class="chip" aria-pressed="${c==cat}" data-c="${c}">${c}</button>`).join("")}
+ <select id="sort" aria-label="Sort products"><option value="">Featured</option><option value="lo" ${sort=="lo"?"selected":""}>Price: low to high</option><option value="hi" ${sort=="hi"?"selected":""}>Price: high to low</option></select></div>
+ <p class="note">${l.length} products · tick Compare on up to three to see them side by side</p>
+ <div class="grid">${l.length?l.map(productCard).join(""):`<p class="note">No products match "${esc(qs)}". Try a different word or choose All.</p>`}</div></section></div>`}
+
+function vBlog(){const ps=posts();
+ return `<section class="band"><div class="wrap"><div class="eyebrow" style="color:var(--bandmute)">SportZone Journal</div><h1 style="font-size:clamp(48px,8vw,88px);font-weight:800;text-transform:uppercase">Train smarter</h1>
+ <p class="lead" style="color:var(--bandmute);max-width:52ch;margin-top:10px">Short, practical guides on choosing gear and training safely. ${ps.length} posts so far.</p></div></section>
+ <div class="wrap"><section class="sec">${followBox()}</section><section class="sec" style="border:0;padding-top:0"><div class="posts">${ps.map(postCard).join("")}</div></section></div>`}
+
+function vPost(id){const p=posts().find(x=>x.id==id);
+ if(!p)return `<div class="wrap article"><h1>Post not found</h1><p><a href="#blog">Back to the blog</a></p></div>`;
+ const body=String(p.body||"").split(/\n\s*\n/).map(par=>{const ls=par.split("\n");return ls.every(l=>l.trim().startsWith("- "))?`<ul>${ls.map(l=>`<li>${esc(l.trim().slice(2))}</li>`).join("")}</ul>`:`<p>${esc(par)}</p>`}).join("");
+ const pr=prod(p.pid);
+ return `<div class="wrap"><article class="article"><a href="#blog">← All posts</a><div class="eyebrow" style="margin-top:16px">${esc(p.c)} · ${fmtDate(p.date)}</div><h1>${esc(p.t)}</h1>
+ <div class="cover" style="border-radius:10px;overflow:hidden">${cover(p)}</div><div class="body">${body}</div>
+ <div class="actions"><button class="btn ghost like" aria-pressed="${iLike(p.id)}" data-like="${esc(p.id)}">♥ ${iLike(p.id)?"Liked":"Like"} · ${likeCount(p.id)}</button><span class="note">👁 ${viewCount(p.id)} readers</span></div>
+ ${pr?`<div class="follow-box" style="margin-top:24px"><div class="thumb">${pimg(pr,44,44)}</div><div style="flex:1;min-width:180px"><b>${esc(pr.n)}</b><div class="note">${money(pr.p)} · ${esc(pr.s)}</div></div><button class="btn" data-a="${pr.id}">Add to cart</button></div>`:""}
+ <div style="margin-top:16px">${followBox()}</div></article></div>`}
+
+function vSale(){const ball=prod("p1"),bundle=["p1","p3","p9"].map(prod),bt=bundle.reduce((a,p)=>a+p.p,0);
+ return `<div class="landing"><section class="band"><div class="wrap">
+ <div><div class="eyebrow" style="color:var(--lime)">Kick-off Season Sale · until 31 Dec 2026</div><h1>15% off<br>every order</h1>
+ <p class="lead" style="color:var(--bandmute);font-size:18px;margin:12px 0 16px;max-width:46ch">Get your team ready for the new season. Use the code below at checkout, or add the match-day bundle and we apply it for you.</p>
+ <div class="code">KICKOFF15</div><div class="clock" id="clock"></div>
+ <div class="actions"><button class="btn lime" data-bundle>Add match-day bundle · ${money(bt*.85)}</button><button class="btn ghost" data-a="p1">Add the ball only · ${money(ball.p)}</button></div></div>
+ <div class="ball"><img src="${IMG.sale}" alt="${esc(ALT.sale)}" width="900" height="900" loading="lazy"></div></div></section>
+ <div class="wrap">
+ <section class="sec"><div class="sec-h"><h2>The match-day bundle</h2><span class="note">Was ${money(bt)} · now ${money(bt*.85)} with KICKOFF15</span></div><div class="grid">${bundle.map(productCard).join("")}</div></section>
+ <section class="sec two"><div>${H2("Pick the right size")}<p class="note" style="margin-top:8px">Ball size follows age. Read the full guide on our <a href="#post-b1">blog</a>.</p></div>
+ <div class="tablebox"><table><tr><th>Age</th><th>Ball size</th><th class="num">Circumference</th></tr><tr><td>Under 8</td><td>Size 3</td><td class="num">58–61 cm</td></tr><tr><td>8 to 12</td><td>Size 4</td><td class="num">63.5–66 cm</td></tr><tr><td>13 and over</td><td>Size 5</td><td class="num">68–70 cm</td></tr></table></div></section>
+ <section class="sec">${H2("Questions",' style="font-size:38px;font-weight:800;text-transform:uppercase;margin-bottom:8px"')}
+ <details><summary>How do I use the code?</summary><p class="note" style="margin-top:6px">Type KICKOFF15 in the coupon box in your cart. It takes 15% off the whole order until 31 December 2026.</p></details>
+ <details><summary>Can I track my order?</summary><p class="note" style="margin-top:6px">Yes. You get an order code after checkout. Enter it on the Track order page to see each step.</p></details>
+ <details><summary>Which payment methods do you accept?</summary><p class="note" style="margin-top:6px">Card, e-wallet, bank transfer and cash on delivery. This is a demo store, so no payment is processed.</p></details></section></div></div>`}
+
+function vCredits(){return `<div class="wrap"><section class="sec"><div class="eyebrow">Credits</div>${H2("Nguồn ảnh")}
+ <p class="note" style="margin:8px 0 16px;max-width:70ch">Tất cả ảnh sản phẩm, banner và bài blog là ảnh chụp thật từ Wikimedia Commons, dùng theo giấy phép tự do ghi dưới đây. Ảnh đã được cắt và nén để tải nhanh; ảnh nền mờ ở vài ô chỉ là phần đệm tự tạo từ chính ảnh đó. All photos are from Wikimedia Commons under the licences shown.</p>
+ <ul class="credits">${CREDITS.map(c=>`<li><b>${esc(c.use)}</b><a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.file)}</a><span class="note">${esc(c.author)} · ${esc(c.lic)} · ${esc(c.orig)} px</span></li>`).join("")}</ul></section></div>`}
+function vTrack(){return `<div class="wrap"><section class="sec two"><div>${H2("Track your order")}<p class="note" style="margin:6px 0">Enter the code shown after checkout. Try SZ-1001.</p>
+ <form id="tf"><label class="field">Order code<input id="tc" placeholder="SZ-1001" required></label><button class="btn">Track order</button></form></div><div id="tr" aria-live="polite"></div></section></div>`}
+function vContact(){return `<div class="wrap"><section class="sec two"><div>${H2("Contact us")}<p class="note" style="margin-top:6px">Questions about sizes, delivery or payments? Send us a message and the team replies by email.</p></div>
+ <form id="cf"><label class="field">Name<input id="cfn" required autocomplete="name"></label><label class="field">Email<input id="cfe" type="email" required autocomplete="email"></label><label class="field">Message<textarea id="cfm" rows="4" required></textarea></label><button class="btn">Send message</button></form></section></div>`}
+
+/* ---------- admin (back end): stats and blog posts ---------- */
+function vAdmin(){
+ if(!canEdit)return `<div class="wrap"><section class="sec">${H2("Store admin")}<p class="note" style="margin-top:8px">This area is for SportZone editors. Ask the store owner to share the page with you as an Editor.</p></section></div>`;
+ const ps=posts(),totL=ps.reduce((a,p)=>a+likeCount(p.id),0),totV=ps.reduce((a,p)=>a+viewCount(p.id),0);
+ const tabs=[["overview","Overview"],["posts","Blog posts"],["audience","Followers"]];
+ let body="";
+ if(adminTab=="overview")body=`<div class="kpis"><div class="kpi"><span class="note">Products</span><b>${PRODUCTS.length}</b></div><div class="kpi"><span class="note">Blog posts</span><b>${ps.length}</b></div>
+  <div class="kpi"><span class="note">Followers</span><b>${Object.keys(followers).length}</b></div><div class="kpi"><span class="note">Post likes</span><b>${totL}</b></div><div class="kpi"><span class="note">Post views</span><b>${totV}</b></div></div>
+  <h3 style="font-size:28px;margin:22px 0 8px">Engagement by post</h3><div class="tablebox"><table><tr><th>Post</th><th class="num">Likes</th><th class="num">Views</th></tr>${ps.map(p=>`<tr><td>${esc(p.t)}</td><td class="num">${likeCount(p.id)}</td><td class="num">${viewCount(p.id)}</td></tr>`).join("")}</table></div>
+  <p class="note" style="margin-top:12px">Likes, follows and views are counted once per signed-in visitor.</p>`;
+ if(adminTab=="posts")body=`<p><button class="btn" data-edit="">+ New post</button></p><div class="tablebox"><table><tr><th>Post</th><th>Date</th><th class="num">Likes</th><th class="num">Views</th><th></th></tr>
+  ${ps.map(p=>`<tr><td><b>${esc(p.t)}</b><div class="note">${esc(p.c)}</div></td><td>${fmtDate(p.date)}</td><td class="num">${likeCount(p.id)}</td><td class="num">${viewCount(p.id)}</td><td><button class="btn ghost" data-edit="${esc(p.id)}">Edit</button></td></tr>`).join("")}</table></div>`;
+ if(adminTab=="audience")body=`<div id="fl">${Object.keys(followers).length?"":`<div class="empty">No followers yet. Share the blog and ask visitors to press Follow SportZone.</div>`}</div>`;
+ return `<div class="wrap"><section class="sec"><div class="eyebrow">Back end</div>${H2("Store admin")}
+ <div class="tabs">${tabs.map(([k,l])=>`<button class="chip" aria-pressed="${adminTab==k}" data-tab="${k}">${l}</button>`).join("")}</div>${body}</section></div>`}
+async function fillFollowers(){const el=$("#fl"),ids=Object.keys(followers);if(!el||!user||!ids.length)return;
+ const ps=await user.profiles(ids);el.innerHTML="";
+ for(const id of ids){const d=document.createElement("div");d.className="line";const img=document.createElement("img");img.src=ps[id].avatarUrl;img.alt="";img.width=32;img.height=32;img.style.borderRadius="50%";
+  const t=document.createElement("div");t.className="t";t.textContent=ps[id].name||"Someone";const n=document.createElement("span");n.className="note";n.textContent="since "+String(followers[id].at||"").slice(0,10);d.append(img,t,n);el.append(d)}}
+function postForm(id){const p=id?posts().find(x=>x.id==id):{id:"",t:"",c:"Football",e:"⚽",hue:"#2457F5",date:new Date().toISOString().slice(0,10),pid:"",x:"",body:""};
+ show(`<form class="pad" id="bf" data-id="${esc(p.id)}"><div class="dh"><h2>${id?"Edit post":"New post"}</h2>${close}</div>
+ <label class="field">Title<input id="bft" value="${esc(p.t)}" required></label>
+ <div class="two" style="gap:12px"><label class="field">Category<input id="bfc" value="${esc(p.c)}" required></label><label class="field">Date<input id="bfd" type="date" value="${esc(p.date)}" required></label>
+ <label class="field">Cover icon (emoji)<input id="bfe" value="${esc(p.e)}" maxlength="4"></label><label class="field">Cover colour<input id="bfh" type="color" value="${esc(p.hue||"#2457F5")}"></label></div>
+ <label class="field">Linked product<select id="bfp"><option value="">None</option>${PRODUCTS.map(x=>`<option value="${x.id}" ${x.id==p.pid?"selected":""}>${esc(x.n)}</option>`).join("")}</select></label>
+ <label class="field">Summary<textarea id="bfx" rows="2" required>${esc(p.x)}</textarea></label>
+ <label class="field">Text (blank line between paragraphs, "- " for list items)<textarea id="bfb" rows="9" required>${esc(p.body)}</textarea></label>
+ <div class="actions"><button class="btn">Save post</button>${id?`<button type="button" class="btn danger" data-del="${esc(id)}">Delete post</button>`:""}</div></form>`)}
+async function savePost(e){e.preventDefault();const f=e.target,btn=f.querySelector(".btn");btn.disabled=true;
+ const id=f.dataset.id||("u"+Date.now().toString(36));
+ const d={t:$("#bft").value.trim(),c:$("#bfc").value.trim(),date:$("#bfd").value,e:$("#bfe").value.trim()||"🏅",hue:$("#bfh").value,pid:$("#bfp").value,x:$("#bfx").value.trim(),body:$("#bfb").value.trim()};
+ try{await db.doc("posts/"+id).set(d);m.close();toast("Post saved")}catch(err){btn.disabled=false;toast("Saving failed. Only editors can change posts.")}}
+async function delPost(id){try{if(BASE_POSTS.some(b=>b.id==id))await db.doc("posts/"+id).set({deleted:true});else await db.doc("posts/"+id).delete();m.close();toast("Post deleted")}catch(e){toast("Deleting failed. Only editors can delete posts.")}}
+
+/* ---------- router ---------- */
+const route=()=>(location.hash||"#home").slice(1)||"home";
+function render(){const r=route();
+ document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.r==r)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ const html=r=="shop"?vShop():r=="blog"?vBlog():r.startsWith("post-")?vPost(r.slice(5)):r=="sale"?vSale():r=="track"?vTrack():r=="contact"?vContact():r=="credits"?vCredits():r=="admin"?vAdmin():vHome();
+ const y=window.scrollY;view.innerHTML=html;bind();cbar();cc();
+ window.scrollTo(0,render.last==r?y:0);render.last=r;
+ if(r=="sale")tick();if(r=="admin"&&adminTab=="audience")fillFollowers();if(r.startsWith("post-"))recordView(r.slice(5));
+}
+window.addEventListener("hashchange",render);
+function bind(){
+ const sf=$("#sf");if(sf)sf.addEventListener("submit",e=>{e.preventDefault();qs=$("#q").value;location.hash="shop"});
+ const sf2=$("#sf2");if(sf2)sf2.addEventListener("submit",e=>{e.preventDefault();qs=$("#q2").value;render()});
+ const so=$("#sort");if(so)so.addEventListener("change",e=>{sort=e.target.value;render()});
+ const tf=$("#tf");if(tf)tf.addEventListener("submit",e=>{e.preventDefault();track($("#tc").value)});
+ const cf=$("#cf");if(cf)cf.addEventListener("submit",e=>{e.preventDefault();e.target.reset();toast("Message sent. We will reply by email.")});
+}
+
+/* ---------- cart, compare, checkout ---------- */
+const cc=()=>{$("#cc").textContent=Object.values(cart).reduce((a,b)=>a+b,0)};
+const sub=()=>Object.entries(cart).reduce((a,[i,q])=>a+prod(i).p*q,0);
+const disc=()=>COUPONS[coupon]&&new Date()<=SALE_END?sub()*COUPONS[coupon]:0;
+function cbar(){const n=cmp.size;$("#cmpbar").hidden=n==0;$("#cmpn").textContent=n+" selected"+(n<2?" (pick at least 2)":"")}
+function show(html,drawer){m.className=drawer?"drawer":"";m.innerHTML=html;if(!m.open)m.showModal()}
+const close=`<button class="x" data-x aria-label="Close">×</button>`;
+function viewP(id){const p=prod(id);
+ show(`<div class="pic" style="aspect-ratio:16/9;font-size:96px">${pimg(p,1200,900,false)}</div><div class="pad"><div class="dh"><h2>${esc(p.n)}</h2>${close}</div>
+ <p>${esc(p.d)}</p><p class="note" style="margin-top:6px">${esc(p.r)}</p><div class="price" style="font-size:34px;margin-top:8px">${money(p.p)}${p.o?`<s>${money(p.o)}</s>`:""}</div>${stockTag(p)}
+ <p style="margin-top:10px"><button class="btn" data-a="${p.id}">Add to cart</button></p></div>`)}
+function viewCart(){const ids=Object.keys(cart);
+ show(`<div class="pad"><div class="dh"><h2>Your cart</h2>${close}</div>`+(ids.length?ids.map(i=>{const p=prod(i);return `<div class="line"><div class="e">${pimg(p,48,48)}</div><div class="t"><b>${esc(p.n)}</b><div class="note">${money(p.p)} each</div></div>
+ <div class="qty"><button data-q="${i}" data-d="-1" aria-label="Remove one">−</button>${cart[i]}<button data-q="${i}" data-d="1" aria-label="Add one">+</button></div></div>`}).join("")+
+ `<form id="cpf" style="display:flex;gap:8px;margin-top:12px"><input id="cpi" placeholder="Coupon code" value="${esc(coupon)}" aria-label="Coupon code" style="flex:1;min-width:0;border:1px solid var(--line);border-radius:6px;padding:8px;background:var(--card)"><button class="btn ghost">Apply</button></form>
+ <div class="sub" style="margin-top:12px"><span>Subtotal</span><span>${money(sub())}</span></div>${disc()?`<div class="sub"><span>Coupon ${esc(coupon)}</span><span>−${money(disc())}</span></div>`:""}
+ <div class="tot"><span>Total</span><span>${money(sub()-disc())}</span></div><button class="btn" style="width:100%" data-go>Checkout</button>`:`<p class="note">Your cart is empty. Add a product from the shop to get started.</p><p style="margin-top:12px"><button class="btn" data-x>Keep shopping</button></p>`)+`</div>`,true)}
+function viewCmp(){const l=[...cmp].map(prod),min=Math.min(...l.map(p=>p.p));
+ show(`<div class="pad"><div class="dh"><h2>Compare</h2>${close}</div><div class="tablebox"><table><tr><th></th>${l.map(p=>`<th>${esc(p.n)}</th>`).join("")}</tr>
+ <tr><th>Price</th>${l.map(p=>`<td><b>${money(p.p)}</b>${p.p==min?`<br><span class="note">Lowest price</span>`:""}</td>`).join("")}</tr>
+ <tr><th>Category</th>${l.map(p=>`<td>${esc(p.c)}</td>`).join("")}</tr><tr><th>Size</th>${l.map(p=>`<td>${esc(p.s)}</td>`).join("")}</tr>
+ <tr><th>Specs</th>${l.map(p=>`<td>${esc(p.r)}</td>`).join("")}</tr><tr><th></th>${l.map(p=>`<td><button class="btn" data-a="${p.id}">Add</button></td>`).join("")}</tr></table></div></div>`)}
+function checkout(){show(`<form class="pad" id="cof"><div class="dh"><h2>Checkout</h2>${close}</div>
+ <label class="field">Full name<input id="con" required autocomplete="name"></label><label class="field">Email<input id="coe" type="email" required autocomplete="email"></label>
+ <label class="field">Delivery address<textarea id="coa" rows="2" required autocomplete="street-address"></textarea></label>
+ <label class="field">Payment method<select id="cop"><option>Card</option><option>E-wallet</option><option>Bank transfer</option><option>Cash on delivery</option></select></label>
+ ${disc()?`<div class="sub"><span>Coupon ${esc(coupon)}</span><span>−${money(disc())}</span></div>`:""}<div class="tot"><span>Total</span><span>${money(sub()-disc())}</span></div>
+ <button class="btn" style="width:100%">Place order</button><p class="note" style="margin-top:8px">Demo only. No payment is processed.</p></form>`)}
+function placeOrder(e){e.preventDefault();
+ const code="SZ-"+(1001+Object.keys(orders).length),t=sub()-disc();
+ orders[code]={status:0,items:Object.keys(cart).map(i=>prod(i).n).join(", "),total:t};cart={};coupon="";cc();
+ show(`<div class="pad"><div class="dh"><h2>Order placed</h2>${close}</div><p>Thank you! Your order code is</p><p style="font:800 34px var(--display);margin:6px 0">${code}</p>
+ <p class="note">Total ${money(t)}. Use the code under Track order.</p><p style="margin-top:12px"><button class="btn" data-x>Back to shop</button></p></div>`)}
+function track(c){c=c.trim().toUpperCase();const o=orders[c];
+ $("#tr").innerHTML=o?`<h3 style="font-size:30px">${esc(c)}</h3><div class="note">${esc(o.items)} · ${money(o.total)}</div><ol class="steps">${STEPS.map((s,i)=>`<li class="${i<=o.status?"done":""}"><i></i>${s}</li>`).join("")}</ol>`:`<p class="note">We could not find order ${esc(c)}. Check the code shown after checkout and try again.</p>`}
+
+/* ---------- likes, follows, views (one document per visitor) ---------- */
+const viewing=new Set();
+async function recordView(pid){if(!(db&&uid)||viewing.has(pid))return;viewing.add(pid);
+ const mine=(viewsBy[uid]||{}).posts||[];if(mine.includes(pid))return;
+ try{await db.doc("views/"+uid).set({posts:[...mine,pid]})}catch(e){}}
+async function toggleLike(pid){if(!(db&&uid)){toast("Sign in to claude.ai to like posts.");return}
+ const mine=(likes[uid]||{}).posts||[];
+ try{await db.doc("likes/"+uid).set({posts:mine.includes(pid)?mine.filter(x=>x!=pid):[...mine,pid]})}catch(e){toast("Your access is view-only, so the like was not saved.")}}
+async function toggleFollow(){if(!(db&&uid)){toast("Sign in to claude.ai to follow SportZone.");return}
+ try{if(iFollow()){await db.doc("followers/"+uid).delete();toast("Unfollowed")}else{await db.doc("followers/"+uid).set({at:new Date().toISOString()});toast("Thanks for following SportZone")}}catch(e){toast("Your access is view-only, so the follow was not saved.")}}
+
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{const t=e.target.closest("button,input");if(!t)return;const ds=t.dataset;
+ if(ds.c){cat=ds.c;render()}
+ if(ds.cat){cat=ds.cat;location.hash="shop"}
+ if(ds.v)viewP(ds.v);
+ if(ds.a){cart[ds.a]=(cart[ds.a]||0)+1;cc();toast("Added to cart")}
+ if(ds.bundle!==undefined){["p1","p3","p9"].forEach(i=>cart[i]=(cart[i]||0)+1);coupon="KICKOFF15";cc();viewCart()}
+ if(ds.q){cart[ds.q]+=+ds.d;if(cart[ds.q]<1)delete cart[ds.q];cc();viewCart()}
+ if(ds.go!==undefined)checkout();
+ if(ds.x!==undefined)m.close();
+ if(t.id=="cartBtn")viewCart();
+ if(t.id=="cmpgo"){cmp.size>1?viewCmp():toast("Pick at least 2 products")}
+ if(t.id=="cmpclr"){cmp.clear();render()}
+ if(ds.k){if(t.checked){if(cmp.size>=3){t.checked=false;toast("Compare up to 3 products");return}cmp.add(ds.k)}else cmp.delete(ds.k);cbar()}
+ if(ds.like)toggleLike(ds.like);
+ if(ds.follow!==undefined)toggleFollow();
+ if(ds.tab){adminTab=ds.tab;render()}
+ if(ds.edit!==undefined)postForm(ds.edit);
+ if(ds.del)delPost(ds.del);
+ if(e.target==m)m.close();
+});
+m.addEventListener("submit",e=>{const id=e.target.id;
+ if(id=="cof")placeOrder(e);if(id=="bf")savePost(e);
+ if(id=="cpf"){e.preventDefault();const v=$("#cpi").value.trim().toUpperCase();if(COUPONS[v]&&new Date()<=SALE_END){coupon=v;toast("Coupon applied")}else{coupon="";toast(v?"That code is not valid":"Coupon removed")}viewCart()}});
+
+function tick(){const el=$("#clock");if(!el)return;const s=Math.max(0,Math.floor((SALE_END-new Date())/1000));
+ el.innerHTML=s?[["days",Math.floor(s/86400)],["hours",Math.floor(s%86400/3600)],["mins",Math.floor(s%3600/60)],["secs",s%60]].map(([l,v])=>`<div><b>${String(v).padStart(2,"0")}</b><span>${l}</span></div>`).join(""):`<p>The sale has ended.</p>`;
+ clearTimeout(tick.t);tick.t=setTimeout(tick,1000)}
+
+/* ---------- live data ---------- */
+function rerender(){const a=document.activeElement;if(a&&view.contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;render()}
+function toMap(s){const o={};s.docs.forEach(d=>{if(d.exists)o[d.id]=d.data()});return o}
+function listen(path,set){return db.collection(path).onSnapshot(s=>{loaded=true;setStatus("");set(toMap(s));rerender()},()=>{})}
+(async function init(){
+ render();
+ if(!window.claude||!window.claude.use)return;
+ [db,user]=await Promise.all([window.claude.use("db"),window.claude.use("user")]);
+ if(user){uid=await user.id();canEdit=await user.canEdit();$("#adminLink").hidden=!canEdit}
+ if(!db){render();return}
+ setTimeout(()=>{if(!loaded)setStatus("Likes and followers can't be loaded yet. The shop still works.")},10000);
+ listen("posts",x=>livePosts=x);listen("likes",x=>likes=x);listen("followers",x=>followers=x);listen("views",x=>viewsBy=x);
+ render();
+})();
+</script>
+
+</body></html>
